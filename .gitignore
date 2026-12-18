@@ -10,6 +10,7 @@ build/
 
 # Compiled macOS tools
 xbx_mcu_flasher
+xbx_shift_diag
 read_xbx_info
 
 # OS / Editor
