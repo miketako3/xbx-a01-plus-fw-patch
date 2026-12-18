@@ -1,0 +1,19 @@
+# Firmware binaries, dumps, and build artifacts (NEVER commit vendor binaries)
+*.bin
+*.elf
+*.asm
+*.hex
+*.o
+*.dSYM/
+fw/
+build/
+
+# Compiled macOS tools
+xbx_mcu_flasher
+read_xbx_info
+
+# OS / Editor
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
