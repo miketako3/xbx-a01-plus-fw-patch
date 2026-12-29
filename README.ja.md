@@ -4,6 +4,8 @@
 
 **XREAL xbx a01+**（`helen_pro` / `P1012010`）の MCU ファームウェア向けオフラインパッチビルダー、macOS IOKit USB-HID フラッシャー、および 120Hz シフト診断ツールです。
 
+**Linux / Windows 向け移植フラッシャー**：[PORTABLE.md](PORTABLE.md)（英語）にビルド方法と利用上の注意を記載しています。
+
 - **ベースパッチ（`make patch`, v2）**：**ホスト側アプリ不要**で、**Mac・iPhone Pro の両方で挿し直すたびに「手ブレ補正（Follow Stabilization）」と「AI-HDR」が自動で有効**になります。
 - **オプション：端切れ抑制＆ちらつき低減パッチ（`make patch-xonly` / `make patch-sync1px`）**：
   - **デッドゾーン＋ソフトウォール（`--follow-preset deadzone`）**：`±28px` 内は純正と完全同一の応答（着座時の揺れゼロ）を保ちつつ、外側で滑らかに戻りを強めて `X: ±64px / Y: ±44px` で画面の大きな端切れを防ぎます。

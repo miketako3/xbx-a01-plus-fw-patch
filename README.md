@@ -2,7 +2,7 @@
 
 **English** | **[日本語 (Japanese)](README.ja.md)**
 
-Custom MCU firmware patcher, macOS IOKit USB-HID flasher, and shift telemetry diagnostic tool for **XREAL xbx a01+** (`helen_pro` / `P1012010`) AR glasses.
+Custom MCU firmware patcher, macOS IOKit USB-HID flasher, Linux/Windows portable flasher, and shift telemetry diagnostic tool for **XREAL xbx a01+** (`helen_pro` / `P1012010`) AR glasses.
 
 - **Base patch (`make patch`, v2)**: Keeps **Follow Stabilization (Screen Stabilization)** and **AI-HDR** enabled automatically on every plug-in — on **both macOS and iPhone Pro** — with **zero host-side software required**.
 - **Optional stabilization & flicker-mitigation patches (`make patch-xonly` / `make patch-sync1px`)**:
@@ -144,6 +144,26 @@ After ~26 seconds, the glasses reboot automatically and verify the live `READ-MC
 
 ---
 
+## Linux / Windows
+
+A portable version of the flasher is available for Linux and Windows in
+`src/xbx_mcu_flasher_portable.c`. It implements the same firmware validation,
+HID protocol, and flash sequence with Linux hidraw / Windows HID transports.
+It does not modify the macOS implementation.
+
+```bash
+make portable-linux
+# build/xbx_mcu_flasher_portable
+
+make portable-windows
+# build/xbx_mcu_flasher_portable.exe
+```
+
+See [PORTABLE.md](PORTABLE.md) for Linux permissions, usage, and current test
+status.
+
+---
+
 ## Shift Telemetry & Live Diagnostic Tool (`xbx_shift_diag`)
 
 `build/xbx_shift_diag` talks to the built-in MCU commands `CMD 0x0096` (`GET_SHIFT_DEBUG`) and `CMD 0x0097` (`SET_SHIFT_DEBUG`) over macOS IOKit HID without reflashing:
@@ -227,12 +247,16 @@ Because `cave_on_display_active` only runs once DP video locks in State 3, if yo
 ├── LICENSE
 ├── README.md
 ├── README.ja.md
+├── PORTABLE.md
 ├── scripts/
 │   ├── fetch_stock_fw.py   # Downloads & verifies official 19.1.01.125_20260624 stock MCU image
 │   └── build_patch.py      # Deterministic offline patch builder + LLVM objdump verifier
+├── udev/
+│   └── 99-xreal-xbx-a01.rules  # Linux hidraw access for xbx a01+ (kernel + bootloader)
 └── src/
-    ├── xbx_mcu_flasher.c   # macOS IOKit USB-HID flasher & recovery tool
-    └── xbx_shift_diag.c    # macOS IOKit 120Hz ZDF0 shift telemetry & live mode switcher
+    ├── xbx_mcu_flasher.c          # macOS IOKit USB-HID flasher & recovery tool
+    ├── xbx_mcu_flasher_portable.c # Linux/Windows portable flasher
+    └── xbx_shift_diag.c           # macOS IOKit 120Hz ZDF0 shift telemetry & live mode switcher
 ```
 
 ## License

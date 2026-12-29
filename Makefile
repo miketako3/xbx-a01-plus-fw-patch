@@ -1,18 +1,26 @@
 CC       := clang
 CFLAGS   := -O2 -Wall -Wextra -Werror
 LDFLAGS  := -framework IOKit -framework CoreFoundation
+PORTABLE_CC ?= cc
+WINDOWS_CC  ?= x86_64-w64-mingw32-gcc
 
 FLASHER  := build/xbx_mcu_flasher
 DIAG     := build/xbx_shift_diag
+PORTABLE := build/xbx_mcu_flasher_portable
+PORTABLE_WIN := build/xbx_mcu_flasher_portable.exe
 STOCK_FW := fw/mcu_stock.bin
 
-.PHONY: all flasher diag fetch patch patch-xonly patch-sync1px clean
+.PHONY: all flasher diag portable-linux portable-windows fetch patch patch-xonly patch-sync1px clean
 
 all: flasher diag
 
 flasher: $(FLASHER)
 
 diag: $(DIAG)
+
+portable-linux: $(PORTABLE)
+
+portable-windows: $(PORTABLE_WIN)
 
 $(FLASHER): src/xbx_mcu_flasher.c
 	@mkdir -p build
@@ -21,6 +29,14 @@ $(FLASHER): src/xbx_mcu_flasher.c
 $(DIAG): src/xbx_shift_diag.c
 	@mkdir -p build
 	$(CC) $(CFLAGS) $< $(LDFLAGS) -o $@
+
+$(PORTABLE): src/xbx_mcu_flasher_portable.c
+	@mkdir -p build
+	$(PORTABLE_CC) $(CFLAGS) $< -o $@
+
+$(PORTABLE_WIN): src/xbx_mcu_flasher_portable.c
+	@mkdir -p build
+	$(WINDOWS_CC) $(CFLAGS) -D__USE_MINGW_ANSI_STDIO=1 $< -o $@ -lsetupapi -lhid
 
 fetch:
 	python3 scripts/fetch_stock_fw.py --output $(STOCK_FW)

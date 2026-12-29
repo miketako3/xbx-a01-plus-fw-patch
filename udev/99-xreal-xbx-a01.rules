@@ -1,0 +1,5 @@
+# XREAL xbx a01+ (kernel PID 0442, bootloader PID 0441)
+# Install:  sudo cp udev/99-xreal-xbx-a01.rules /etc/udev/rules.d/
+#           sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3318", ATTRS{idProduct}=="0442", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3318", ATTRS{idProduct}=="0441", MODE="0660", TAG+="uaccess"
